@@ -1,0 +1,8 @@
+# Private: resume sources hold your phone number, clearance and unreleased bullets.
+/resumes/
+
+# Tooling
+/.tools/
+/.build/
+node_modules/
+.DS_Store

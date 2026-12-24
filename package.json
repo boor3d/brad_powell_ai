@@ -1,0 +1,14 @@
+{
+  "name": "brad-powell-landing",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "studio": "node studio/server.mjs",
+    "app": "bash scripts/make-app.sh",
+    "preview": "python3 -m http.server 8000 --bind 127.0.0.1 --directory docs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  }
+}

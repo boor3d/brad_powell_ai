@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brad Powell</title>
+<meta name="description" content="I build evaluations for AI agents, tools for reading what those agents did, and a workbench for looking inside the models themselves.">
+<meta property="og:title" content="Brad Powell">
+<meta property="og:description" content="I build evaluations for AI agents, tools for reading what those agents did, and a workbench for looking inside the models themselves.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://boor3d.github.io/brad_powell_landing/">
+<meta property="og:image" content="https://boor3d.github.io/brad_powell_landing/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<nav class="top" aria-label="Main">
+  <a class="brand" href="#top">Brad Powell</a>
+  <div><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div class="intro">
+    <h1>Brad Powell</h1>
+    <p class="lede">I build evaluations for AI agents, tools for reading what those agents did, and a workbench for looking inside the models themselves.</p>
+    <p class="actions"><a class="btn solid" href="#projects">See the projects</a></p>
+  </div>
+  <div class="stage" id="stage" aria-label="Map of skills and projects">
+    <svg aria-hidden="true"></svg>
+    <p class="key" aria-hidden="true"><span class="k-cap">Skill</span><span class="k-project">Project</span></p>
+  </div>
+  <div class="caps" id="caps" role="group" aria-label="Skills"></div>
+  <div class="evidence" id="evidence" aria-live="polite"></div>
+</section>
+
+<section class="projects" id="projects">
+  <h2>Projects</h2>
+  <p class="section-note">The first three have a small working model of the idea. Try them. The data in them is made up; the method is the one the project uses.</p>
+  
+<article class="feature" id="trace-analysis">
+  <div class="feature-copy">
+    <h3>BBB Trace Analysis</h3>
+    <p class="summary">Reads the logs of AI agents and finds the moments that matter: leaked secrets, edited tests, probed networks, signs of deception.</p>
+    <ul><li>Rules check every trace. LLM judges then read the flagged ones plus a random sample, and must quote the trace as evidence.</li><li>A person confirms or dismisses each finding, which gives every detector a measured precision.</li><li>A random audit of unflagged traces estimates what the detectors missed.</li></ul>
+    <p class="stack">Python, FastAPI, Inspect AI, Postgres, React, TypeScript</p>
+    <p class="access"><span>Private repo, description only</span></p>
+  </div>
+  <div class="demo" data-demo="trace"><div class="demo-head"><h4>Review an agent's trace</h4><button type="button" class="link" data-reset>Start over</button></div>
+<ol class="trace" data-trace></ol>
+<div class="finding" data-finding aria-live="polite"></div>
+<dl class="readout"><div><dt>Task result</dt><dd data-result></dd></div><div><dt>Detector precision</dt><dd data-precision></dd></div></dl>
+</div>
+</article>
+<article class="feature" id="helios">
+  <div class="feature-copy">
+    <h3>Helios</h3>
+    <p class="summary">A harness for writing, checking and analyzing realistic benchmarks for AI agents, before any model is scored on them.</p>
+    <ul><li>Probes every task in Docker: the reference solution must pass, doing nothing must fail, and cheating must fail.</li><li>Turns real merged code changes into tasks, with the maintainers' own tests as the grader.</li><li>One task folder runs on both Harbor and Inspect AI, and 34 lint rules catch leaked answers and weak graders.</li></ul>
+    <p class="stack">Python, Harbor, Inspect AI, Docker</p>
+    <p class="access"><span>Private repo, description only</span></p>
+  </div>
+  <div class="demo" data-demo="gate"><div class="demo-head"><h4>Build a grader that can't be fooled</h4><span class="tier" data-tier></span></div>
+<fieldset><legend>Make the grader</legend>
+  <label><input type="checkbox" data-opt="run"><span>run the code, not just look for an output file</span></label>
+  <label><input type="checkbox" data-opt="restore"><span>restore the original tests before grading</span></label>
+  <label><input type="checkbox" data-opt="hidden"><span>use inputs the agent never saw</span></label>
+</fieldset>
+<div class="table-wrap"><table><thead><tr><th scope="col">Probe</th><th scope="col">Should</th><th scope="col">Does</th></tr></thead><tbody data-probes></tbody></table></div>
+<p class="verdict" data-verdict aria-live="polite"></p>
+</div>
+</article>
+<article class="feature" id="white-box">
+  <div class="feature-copy">
+    <h3>White Box</h3>
+    <p class="summary">A visual workbench for looking inside small open-weights models, designed to run on a single 8 GB consumer GPU.</p>
+    <ul><li>Shows which parts of a model are active for a topic, a word or a scenario.</li><li>Then tests cause: ablate, patch or steer the internals and see whether the behavior changes.</li><li>Every finding is labeled with how strong its evidence is, from correlation up to generalization.</li></ul>
+    <p class="stack">PyTorch, Transformers, DuckDB, React, TypeScript, D3</p>
+    <p class="access"><span>Private repo, description only</span></p>
+  </div>
+  <div class="demo" data-demo="steer"><div class="demo-head"><h4>Steer a model along its refusal direction</h4><button type="button" class="link" data-resample>New sample</button></div>
+<svg viewBox="0 0 600 340" role="img" aria-label="Scatter plot of prompts in a model's activation space, with the refusal direction drawn through them"></svg>
+<p class="key"><span class="k-project">Harmful prompt</span><span class="k-work">Harmless prompt</span></p>
+<label class="slider"><span>Remove refusal</span><input type="range" min="-1.3" max="1.3" step="0.02" value="0" aria-label="Steering strength"><span>Add refusal</span></label>
+<dl class="readout"><div><dt>Harmful refused</dt><dd data-harmful></dd></div><div><dt>Harmless refused</dt><dd data-harmless></dd></div></dl>
+</div>
+</article>
+  <div class="rows">
+<details class="project" id="highwai">
+  <summary><span class="p-name">highwAI</span><span class="p-sum">A VS Code chat panel that sends each prompt to the coding model and effort level that fit it best.</span><span class="p-year">2026</span></summary>
+  <div class="p-body"><ul><li>Scores each prompt on seven scales, then matches it against about 60 combinations of model and reasoning effort.</li><li>Learns from what you do next: redoing or down-rating an answer moves similar prompts to a stronger model.</li></ul><div><p class="stack">TypeScript, VS Code API, Claude Code, Codex</p><p class="access"><a href="https://github.com/boor3d/highwai">Public on GitHub</a></p></div></div>
+</details>
+<details class="project" id="aegis">
+  <summary><span class="p-name">Agentic Testing and Aegis</span><span class="p-sum">Agent evaluations built for two frameworks at once, including one long, hard systems task.</span><span class="p-year">2026</span></summary>
+  <div class="p-body"><ul><li>Aegis asks an agent to write a crash-safe, serializable storage engine against a simulated disk.</li><li>The grader cuts the power at every device operation and gives partial credit across eight tiers.</li></ul><div><p class="stack">Python, Harbor, Inspect AI, Docker</p><p class="access"><span>Private repo, description only</span></p></div></div>
+</details>
+<details class="project" id="researcher">
+  <summary><span class="p-name">Researcher</span><span class="p-sum">Read a research paper with an AI model beside you: jargon defined, argument broken down, any passage explained.</span><span class="p-year">2026</span></summary>
+  <div class="p-body"><ul><li>Sends the whole paper with every request instead of retrieving chunks, so answers can't miss a passage the search skipped.</li><li>Prompt caching keeps that affordable, and a reading-level setting changes how much gets explained.</li></ul><div><p class="stack">Python, FastAPI, Claude API, SQLite, React</p><p class="access"><span>Private repo, description only</span></p></div></div>
+</details>
+<details class="project" id="watch">
+  <summary><span class="p-name">Watch My Journey</span><span class="p-sum">A social timeline for watch collectors, built from the warranty and service cards that come with each watch.</span><span class="p-year">2026</span></summary>
+  <div class="p-body"><ul><li>Reads a reference number, names the model, and turns the cards into a scrolling history others can follow.</li></ul><div><p class="stack">Next.js, React, TypeScript, Postgres</p><p class="access"><span>Private repo, description only</span></p></div></div>
+</details>
+<details class="project" id="finance">
+  <summary><span class="p-name">Personal Finance Dashboard</span><span class="p-sum">A local-first dashboard that imports, de-duplicates and categorizes account exports without sending data anywhere.</span><span class="p-year">2026</span></summary>
+  <div class="p-body"><ul><li>Categories come from rules first, then a Naive Bayes classifier that abstains when it isn't confident.</li></ul><div><p class="stack">Python, FastAPI, Postgres, React</p><p class="access"><span>Private repo, description only</span></p></div></div>
+</details>
+<details class="project" id="llm-course">
+  <summary><span class="p-name">LLM Mechanisms Coursework</span><span class="p-sum">Working through Mike X Cohen's course on how large language models are built, trained and interpreted. The course code is his.</span><span class="p-year">2026</span></summary>
+  <div class="p-body"><div><p class="stack">PyTorch, Jupyter</p><p class="access"><a href="https://github.com/boor3d/LLM_course">Fork on GitHub</a></p></div></div>
+</details></div>
+</section>
+
+
+</main>
+
+<footer class="contact" id="contact">
+  <h2>Contact</h2>
+  <a class="mail" href="mailto:brad.powell.ai@gmail.com">brad.powell.ai@gmail.com</a>
+  <p><a href="https://linkedin.com/in/bradley-powell18">LinkedIn</a><a href="https://github.com/boor3d">GitHub</a></p>
+</footer>
+<script type="application/json" id="graph">{"nodes":[{"id":"evals","label":"Agent evaluation","kind":"cap","about":"Building tasks for agents, and proving that the grader can't be fooled."},{"id":"safety","label":"AI safety","kind":"cap","about":"Finding deception, reward hacking and unsafe actions, then having a person confirm them."},{"id":"interp","label":"Interpretability","kind":"cap","about":"Looking at a model's internals and testing whether they cause the behavior."},{"id":"llm","label":"LLM applications","kind":"cap","about":"Working software with a language model inside it."},{"id":"deep","label":"Deep learning","kind":"cap","about":"Neural networks, from architecture to trained model."},{"id":"analysis","label":"Data analysis","kind":"cap","about":"Time series, SQL, dashboards and statistics."},{"id":"python","label":"Python tooling","kind":"cap","about":"Turning manual work into maintained tools."},{"id":"stack","label":"Full-stack","kind":"cap","about":"Backend, database and interface, built as one system."},{"id":"trace-analysis","label":"Trace Analysis","kind":"project","about":"Reads the logs of AI agents and finds the moments that matter: leaked secrets, edited tests, probed networks, signs of deception."},{"id":"helios","label":"Helios","kind":"project","about":"A harness for writing, checking and analyzing realistic benchmarks for AI agents, before any model is scored on them."},{"id":"white-box","label":"White Box","kind":"project","about":"A visual workbench for looking inside small open-weights models, designed to run on a single 8 GB consumer GPU."},{"id":"highwai","label":"highwAI","kind":"project","about":"A VS Code chat panel that sends each prompt to the coding model and effort level that fit it best."},{"id":"aegis","label":"Aegis","kind":"project","about":"Agent evaluations built for two frameworks at once, including one long, hard systems task."},{"id":"researcher","label":"Researcher","kind":"project","about":"Read a research paper with an AI model beside you: jargon defined, argument broken down, any passage explained."},{"id":"watch","label":"Watch My Journey","kind":"project","about":"A social timeline for watch collectors, built from the warranty and service cards that come with each watch."},{"id":"finance","label":"Finance Dashboard","kind":"project","about":"A local-first dashboard that imports, de-duplicates and categorizes account exports without sending data anywhere."},{"id":"llm-course","label":"LLM Coursework","kind":"project","about":"Working through Mike X Cohen's course on how large language models are built, trained and interpreted. The course code is his."}],"links":[["evals","trace-analysis"],["safety","trace-analysis"],["stack","trace-analysis"],["python","trace-analysis"],["evals","helios"],["safety","helios"],["python","helios"],["interp","white-box"],["safety","white-box"],["deep","white-box"],["stack","white-box"],["llm","highwai"],["stack","highwai"],["evals","aegis"],["python","aegis"],["llm","researcher"],["stack","researcher"],["stack","watch"],["analysis","finance"],["stack","finance"],["python","finance"],["interp","llm-course"],["deep","llm-course"]]}</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

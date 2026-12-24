@@ -1,0 +1,21 @@
+{
+  "showResume": false,
+  "name": "Brad Powell",
+  "email": "brad.powell.ai@gmail.com",
+  "linkedin": "bradley-powell18",
+  "github": "boor3d",
+  "resume": "",
+  "url": "https://boor3d.github.io/brad_powell_landing/",
+  "pdf": "Brad_Powell_Resume.pdf",
+  "lede": "I build evaluations for AI agents, tools for reading what those agents did, and a workbench for looking inside the models themselves.",
+  "capabilities": [
+    { "id": "evals", "label": "Agent evaluation", "about": "Building tasks for agents, and proving that the grader can't be fooled." },
+    { "id": "safety", "label": "AI safety", "about": "Finding deception, reward hacking and unsafe actions, then having a person confirm them." },
+    { "id": "interp", "label": "Interpretability", "about": "Looking at a model's internals and testing whether they cause the behavior." },
+    { "id": "llm", "label": "LLM applications", "about": "Working software with a language model inside it." },
+    { "id": "deep", "label": "Deep learning", "about": "Neural networks, from architecture to trained model." },
+    { "id": "analysis", "label": "Data analysis", "about": "Time series, SQL, dashboards and statistics." },
+    { "id": "python", "label": "Python tooling", "about": "Turning manual work into maintained tools." },
+    { "id": "stack", "label": "Full-stack", "about": "Backend, database and interface, built as one system." }
+  ]
+}

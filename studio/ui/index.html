@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Studio</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+  <div class="group">
+    <label class="pick"><span class="sr">Resume</span><select id="files"></select></label>
+    <button id="upload">Upload</button>
+    <button id="copy">Save as new</button>
+    <button id="save" class="solid">Save</button>
+  </div>
+  <div class="group">
+    <div class="seg" role="group" aria-label="Preview version">
+      <button data-mode="full" aria-pressed="true" title="Everything, including phone and clearance">Full</button><button data-mode="public" aria-pressed="false" title="What the website shows: private parts removed">Public</button>
+    </div>
+    <button id="download">Download PDF</button>
+    <button id="print">Open to print</button>
+    <button id="site">Update website</button>
+    <button id="view">View website</button>
+  </div>
+</header>
+<main>
+  <section class="left" aria-label="LaTeX editor">
+    <div class="tools">
+      <span>Insert</span>
+      <button data-snip="job">Job</button><button data-snip="bullet">Bullet</button><button data-snip="section">Section</button><button data-snip="skills">Skills</button>
+      <button data-snip="private" title="Wrap the selected text so it never reaches the website">Make private</button>
+      <label class="hist"><span class="sr">Earlier versions</span><select id="history"></select></label>
+    </div>
+    <div class="scroll"><div class="stack"><pre id="hl" aria-hidden="true"></pre><textarea id="tex" spellcheck="true" autocapitalize="off" autocomplete="off" aria-label="LaTeX source"></textarea></div></div>
+  </section>
+  <section class="right" aria-label="PDF preview"><iframe id="pdf" title="PDF preview"></iframe></section>
+</main>
+<footer><p id="status" role="status">Loading</p><button id="goto" hidden>Go to line</button><span id="pages"></span></footer>
+<div id="drop" hidden><p>Drop a photo, PDF or Word file to turn it into LaTeX</p></div>
+<div id="busy" hidden><p>Reading your resume and writing the LaTeX.<br>This usually takes about a minute.</p></div>
+<input id="pickfile" type="file" multiple hidden accept="image/*,.heic,.heif,.pdf,.doc,.docx,.rtf,.odt,.txt,.md,.tex">
+<script type="module" src="studio.js"></script>
+</body>
+</html>

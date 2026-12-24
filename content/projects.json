@@ -1,0 +1,86 @@
+[
+  {
+    "id": "trace-analysis", "name": "BBB Trace Analysis", "short": "Trace Analysis", "demo": "trace", "access": "private", "year": "2026",
+    "summary": "Reads the logs of AI agents and finds the moments that matter: leaked secrets, edited tests, probed networks, signs of deception.",
+    "points": [
+      "Rules check every trace. LLM judges then read the flagged ones plus a random sample, and must quote the trace as evidence.",
+      "A person confirms or dismisses each finding, which gives every detector a measured precision.",
+      "A random audit of unflagged traces estimates what the detectors missed."
+    ],
+    "stack": ["Python", "FastAPI", "Inspect AI", "Postgres", "React", "TypeScript"],
+    "caps": ["evals", "safety", "stack", "python"]
+  },
+  {
+    "id": "helios", "name": "Helios", "demo": "gate", "access": "private", "year": "2026",
+    "summary": "A harness for writing, checking and analyzing realistic benchmarks for AI agents, before any model is scored on them.",
+    "points": [
+      "Probes every task in Docker: the reference solution must pass, doing nothing must fail, and cheating must fail.",
+      "Turns real merged code changes into tasks, with the maintainers' own tests as the grader.",
+      "One task folder runs on both Harbor and Inspect AI, and 34 lint rules catch leaked answers and weak graders."
+    ],
+    "stack": ["Python", "Harbor", "Inspect AI", "Docker"],
+    "caps": ["evals", "safety", "python"]
+  },
+  {
+    "id": "white-box", "name": "White Box", "demo": "steer", "access": "private", "year": "2026",
+    "summary": "A visual workbench for looking inside small open-weights models, designed to run on a single 8 GB consumer GPU.",
+    "points": [
+      "Shows which parts of a model are active for a topic, a word or a scenario.",
+      "Then tests cause: ablate, patch or steer the internals and see whether the behavior changes.",
+      "Every finding is labeled with how strong its evidence is, from correlation up to generalization."
+    ],
+    "stack": ["PyTorch", "Transformers", "DuckDB", "React", "TypeScript", "D3"],
+    "caps": ["interp", "safety", "deep", "stack"]
+  },
+  {
+    "id": "highwai", "name": "highwAI", "access": "public", "url": "https://github.com/boor3d/highwai", "year": "2026",
+    "summary": "A VS Code chat panel that sends each prompt to the coding model and effort level that fit it best.",
+    "points": [
+      "Scores each prompt on seven scales, then matches it against about 60 combinations of model and reasoning effort.",
+      "Learns from what you do next: redoing or down-rating an answer moves similar prompts to a stronger model."
+    ],
+    "stack": ["TypeScript", "VS Code API", "Claude Code", "Codex"],
+    "caps": ["llm", "stack"]
+  },
+  {
+    "id": "aegis", "name": "Agentic Testing and Aegis", "short": "Aegis", "access": "private", "year": "2026",
+    "summary": "Agent evaluations built for two frameworks at once, including one long, hard systems task.",
+    "points": [
+      "Aegis asks an agent to write a crash-safe, serializable storage engine against a simulated disk.",
+      "The grader cuts the power at every device operation and gives partial credit across eight tiers."
+    ],
+    "stack": ["Python", "Harbor", "Inspect AI", "Docker"],
+    "caps": ["evals", "python"]
+  },
+  {
+    "id": "researcher", "name": "Researcher", "access": "private", "year": "2026",
+    "summary": "Read a research paper with an AI model beside you: jargon defined, argument broken down, any passage explained.",
+    "points": [
+      "Sends the whole paper with every request instead of retrieving chunks, so answers can't miss a passage the search skipped.",
+      "Prompt caching keeps that affordable, and a reading-level setting changes how much gets explained."
+    ],
+    "stack": ["Python", "FastAPI", "Claude API", "SQLite", "React"],
+    "caps": ["llm", "stack"]
+  },
+  {
+    "id": "watch", "name": "Watch My Journey", "access": "private", "year": "2026",
+    "summary": "A social timeline for watch collectors, built from the warranty and service cards that come with each watch.",
+    "points": ["Reads a reference number, names the model, and turns the cards into a scrolling history others can follow."],
+    "stack": ["Next.js", "React", "TypeScript", "Postgres"],
+    "caps": ["stack"]
+  },
+  {
+    "id": "finance", "name": "Personal Finance Dashboard", "short": "Finance Dashboard", "access": "private", "year": "2026",
+    "summary": "A local-first dashboard that imports, de-duplicates and categorizes account exports without sending data anywhere.",
+    "points": ["Categories come from rules first, then a Naive Bayes classifier that abstains when it isn't confident."],
+    "stack": ["Python", "FastAPI", "Postgres", "React"],
+    "caps": ["analysis", "stack", "python"]
+  },
+  {
+    "id": "llm-course", "name": "LLM Mechanisms Coursework", "short": "LLM Coursework", "access": "fork", "url": "https://github.com/boor3d/LLM_course", "year": "2026",
+    "summary": "Working through Mike X Cohen's course on how large language models are built, trained and interpreted. The course code is his.",
+    "points": [],
+    "stack": ["PyTorch", "Jupyter"],
+    "caps": ["interp", "deep"]
+  }
+]

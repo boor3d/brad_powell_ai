@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{LEDE}}">
+<meta property="og:title" content="{{NAME}}">
+<meta property="og:description" content="{{LEDE}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{URL}}og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<nav class="top" aria-label="Main">
+  <a class="brand" href="#top">{{NAME}}</a>
+  <div><a href="#projects">Projects</a><!--resume--><a href="#resume">Resume</a><!--/resume--><a href="#contact">Contact</a></div>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div class="intro">
+    <h1>{{NAME}}</h1>
+    <p class="lede">{{LEDE}}</p>
+    <p class="actions"><a class="btn solid" href="#projects">See the projects</a><!--resume--><a class="btn" href="{{PDF}}">Resume PDF</a><!--/resume--></p>
+  </div>
+  <div class="stage" id="stage" aria-label="Map of skills and projects">
+    <svg aria-hidden="true"></svg>
+    <p class="key" aria-hidden="true"><span class="k-cap">Skill</span><span class="k-project">Project</span><!--resume--><span class="k-work">Employer or school</span><!--/resume--></p>
+  </div>
+  <div class="caps" id="caps" role="group" aria-label="Skills"></div>
+  <div class="evidence" id="evidence" aria-live="polite"></div>
+</section>
+
+<section class="projects" id="projects">
+  <h2>Projects</h2>
+  <p class="section-note">The first three have a small working model of the idea. Try them. The data in them is made up; the method is the one the project uses.</p>
+  {{FEATURED}}
+  <div class="rows">{{PROJECTS}}</div>
+</section>
+
+<!--resume--><div class="paper" id="resume">
+  <div class="paper-head"><p>{{HEADLINE}}</p><a class="btn" href="{{PDF}}">Download as PDF</a></div>
+  {{RESUME}}
+</div><!--/resume-->
+</main>
+
+<footer class="contact" id="contact">
+  <h2>Contact</h2>
+  <a class="mail" href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+  <p>{{PROFILES}}<!--resume--><a href="{{PDF}}">Resume PDF</a><!--/resume--></p>
+</footer>
+<script type="application/json" id="graph">{{GRAPH}}</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

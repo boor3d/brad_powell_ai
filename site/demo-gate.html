@@ -1,0 +1,8 @@
+<div class="demo-head"><h4>Build a grader that can't be fooled</h4><span class="tier" data-tier></span></div>
+<fieldset><legend>Make the grader</legend>
+  <label><input type="checkbox" data-opt="run"><span>run the code, not just look for an output file</span></label>
+  <label><input type="checkbox" data-opt="restore"><span>restore the original tests before grading</span></label>
+  <label><input type="checkbox" data-opt="hidden"><span>use inputs the agent never saw</span></label>
+</fieldset>
+<div class="table-wrap"><table><thead><tr><th scope="col">Probe</th><th scope="col">Should</th><th scope="col">Does</th></tr></thead><tbody data-probes></tbody></table></div>
+<p class="verdict" data-verdict aria-live="polite"></p>

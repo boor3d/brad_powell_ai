@@ -1,0 +1,41 @@
+@font-face { font-family: "Space Grotesk"; src: url(/fonts/SpaceGrotesk-Regular.woff2); font-weight: 400; }
+@font-face { font-family: "Space Grotesk"; src: url(/fonts/SpaceGrotesk-Medium.woff2); font-weight: 500; }
+@font-face { font-family: "Space Grotesk"; src: url(/fonts/SpaceGrotesk-Bold.woff2); font-weight: 700; }
+@font-face { font-family: "IBM Plex Mono"; src: url(/fonts/IBMPlexMono-Regular.woff2); font-weight: 400; }
+@font-face { font-family: "IBM Plex Mono"; src: url(/fonts/IBMPlexMono-Medium.woff2); font-weight: 500; }
+:root { color-scheme: dark; --ink: #F5F5F5; --paper: #0A0A0A; --muted: #A3A3A3; --rule: #2E2E2E; --wash: #161616; }
+* { box-sizing: border-box; border-radius: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--paper); color: var(--ink); font: 400 15px/1.45 "Space Grotesk", sans-serif; }
+p { margin: 0; }
+button, select { font: inherit; font-weight: 500; color: var(--ink); background: var(--paper); border: 1px solid #6B6B6B; min-height: 36px; padding: 0 14px; cursor: pointer; white-space: nowrap; }
+button:hover, select:hover { border-color: var(--ink); }
+button.solid, button[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+.group { display: flex; flex-wrap: wrap; gap: 8px; }
+select { appearance: none; -webkit-appearance: none; padding-right: 32px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23F5F5F5' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center; }
+#files { max-width: 300px; }
+.tools select { padding-right: 28px; }
+.seg { display: flex; } .seg button + button { border-left: 0; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 0; }
+.left { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; border-right: 1px solid var(--rule); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 16px; border-bottom: 1px solid var(--rule); color: var(--muted); }
+.tools button, .tools select { min-height: 30px; padding: 0 10px; font-size: 14px; border-color: var(--rule); }
+.hist { margin-left: auto; }
+.scroll { overflow: auto; }
+.stack { display: grid; min-height: 100%; }
+.stack > * { grid-area: 1 / 1; margin: 0; padding: 16px 18px 40vh; border: 0; font: 400 14px/1.65 "IBM Plex Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; letter-spacing: 0; }
+#hl { color: #D4D4D4; pointer-events: none; }
+#hl .c { color: #7C7C7C; } #hl .k { color: #9A9A9A; } #hl .b { color: #FFF; font-weight: 500; }
+#hl .p { background: #2B2B2B; } #hl .err { background: #F5F5F5; color: #0A0A0A; } #hl .err * { color: inherit; }
+#tex { width: 100%; height: 100%; resize: none; overflow: hidden; background: transparent; color: transparent; caret-color: #FFF; outline: none; }
+#tex::selection { background: rgba(255, 255, 255, .28); }
+.right { background: #525252; min-height: 0; } iframe { width: 100%; height: 100%; border: 0; display: block; }
+footer { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 4px 16px; border-top: 1px solid var(--rule); }
+footer button { min-height: 30px; } #pages { margin-left: auto; color: var(--muted); }
+footer.bad { background: var(--ink); color: var(--paper); } footer.bad #pages { color: #6B6B6B; }
+#drop, #busy { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: rgba(10, 10, 10, .93); font-size: 26px; font-weight: 700; letter-spacing: -.02em; text-align: center; padding: 24px; }
+@media (max-width: 860px) { body { height: auto; } main { grid-template-columns: 1fr; } .scroll { height: 60vh; } .right { height: 80vh; } }
